@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#24736a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="便便日记" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>便便日记</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="应用概览">
+        <div>
+          <p class="eyebrow">Daily Gut Log</p>
+          <h1>便便日记</h1>
+        </div>
+        <div class="date-pill">
+          <span id="todayLabel">今天</span>
+          <strong id="streakCount">0 天</strong>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="今日和统计">
+        <article class="quick-entry">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">快速打卡</p>
+              <h2>今天这次怎么样？</h2>
+            </div>
+            <button class="icon-button" id="resetForm" type="button" aria-label="清空表单" title="清空表单">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12a9 9 0 1 0 3-6.7" />
+                <path d="M3 4v6h6" />
+              </svg>
+            </button>
+          </div>
+
+          <form id="entryForm">
+            <label class="field">
+              <span>时间</span>
+              <input id="entryTime" type="time" required />
+            </label>
+
+            <div class="field">
+              <span>形态</span>
+              <div class="segmented seven" id="typeGroup" role="radiogroup" aria-label="布里斯托形态">
+                <label><input type="radio" name="type" value="1" /><span>1</span></label>
+                <label><input type="radio" name="type" value="2" /><span>2</span></label>
+                <label><input type="radio" name="type" value="3" checked /><span>3</span></label>
+                <label><input type="radio" name="type" value="4" /><span>4</span></label>
+                <label><input type="radio" name="type" value="5" /><span>5</span></label>
+                <label><input type="radio" name="type" value="6" /><span>6</span></label>
+                <label><input type="radio" name="type" value="7" /><span>7</span></label>
+              </div>
+              <small id="typeHint">成形、容易排出</small>
+            </div>
+
+            <label class="field">
+              <span>顺畅度</span>
+              <input id="ease" type="range" min="1" max="5" value="4" />
+              <b id="easeLabel">顺畅</b>
+            </label>
+
+            <div class="field">
+              <span>颜色</span>
+              <div class="color-row" id="colorGroup" role="radiogroup" aria-label="颜色">
+                <label class="swatch brown"><input type="radio" name="color" value="棕色" checked /><span>棕色</span></label>
+                <label class="swatch green"><input type="radio" name="color" value="偏绿" /><span>偏绿</span></label>
+                <label class="swatch yellow"><input type="radio" name="color" value="偏黄" /><span>偏黄</span></label>
+                <label class="swatch dark"><input type="radio" name="color" value="偏深" /><span>偏深</span></label>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <label class="field">
+                <span>用时</span>
+                <select id="duration">
+                  <option value="2 分钟内">2 分钟内</option>
+                  <option value="3-5 分钟" selected>3-5 分钟</option>
+                  <option value="6-10 分钟">6-10 分钟</option>
+                  <option value="10 分钟以上">10 分钟以上</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>心情</span>
+                <select id="mood">
+                  <option value="轻松">轻松</option>
+                  <option value="普通" selected>普通</option>
+                  <option value="费劲">费劲</option>
+                  <option value="不舒服">不舒服</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>备注</span>
+              <textarea id="note" rows="3" placeholder="比如：喝水少、吃辣、运动后、肚子有点胀"></textarea>
+            </label>
+
+            <button class="primary-button" type="submit">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
+                <path d="M17 21v-8H7v8" />
+                <path d="M7 3v5h8" />
+              </svg>
+              保存记录
+            </button>
+          </form>
+        </article>
+
+        <aside class="stats-panel" aria-label="统计信息">
+          <div class="gut-visual" aria-hidden="true">
+            <svg viewBox="0 0 220 180">
+              <path class="gut-path" d="M71 39c-28 12-34 54-6 70 19 11 42-2 58 10 13 10 4 28-14 28-29 0-46-26-34-49 11-22 45-19 58-35 18-23-7-54-35-42-16 7-17 27-2 35 21 11 58-7 76 14 21 25-1 67-36 66" />
+              <circle class="spark one" cx="55" cy="45" r="5" />
+              <circle class="spark two" cx="168" cy="77" r="4" />
+              <circle class="spark three" cx="135" cy="145" r="6" />
+            </svg>
+          </div>
+
+          <div class="stat-grid">
+            <article>
+              <span>本周次数</span>
+              <strong id="weekCount">0</strong>
+            </article>
+            <article>
+              <span>平均形态</span>
+              <strong id="avgType">-</strong>
+            </article>
+            <article>
+              <span>今日次数</span>
+              <strong id="todayCount">0</strong>
+            </article>
+            <article>
+              <span>最常时段</span>
+              <strong id="commonTime">-</strong>
+            </article>
+          </div>
+
+          <div class="insight">
+            <span>观察</span>
+            <p id="insightText">先记录一次，趋势就会开始出现。</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="calendar-section" aria-label="日历打卡">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">日历</p>
+            <h2>哪天有记录</h2>
+          </div>
+          <div class="view-switch" role="group" aria-label="日历范围">
+            <button class="switch-button active" type="button" data-view="month">本月</button>
+            <button class="switch-button" type="button" data-view="year">全年</button>
+          </div>
+        </div>
+
+        <div class="calendar-summary">
+          <strong id="calendarTitle">本月</strong>
+          <span id="calendarMeta">0 天有记录</span>
+        </div>
+
+        <div class="month-calendar" id="monthCalendar" aria-label="本月打卡日历"></div>
+        <div class="year-heatmap" id="yearHeatmap" aria-label="全年打卡热力图"></div>
+
+        <div class="calendar-legend" aria-hidden="true">
+          <span>无</span>
+          <i class="level-0"></i>
+          <i class="level-1"></i>
+          <i class="level-2"></i>
+          <i class="level-3"></i>
+          <span>多</span>
+        </div>
+      </section>
+
+      <section class="history-section" aria-label="历史记录">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">记录</p>
+            <h2>最近动态</h2>
+          </div>
+          <div class="actions">
+            <button class="secondary-button" id="exportData" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path d="M7 10l5 5 5-5" />
+                <path d="M12 15V3" />
+              </svg>
+              导出
+            </button>
+            <button class="danger-button" id="clearData" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 6h18" />
+                <path d="M8 6V4h8v2" />
+                <path d="M19 6l-1 14H6L5 6" />
+                <path d="M10 11v5" />
+                <path d="M14 11v5" />
+              </svg>
+              清空
+            </button>
+          </div>
+        </div>
+
+        <div class="timeline" id="timeline"></div>
+        <div class="empty-state" id="emptyState">
+          <strong>还没有记录</strong>
+          <span>保存第一条后，这里会显示你的每日节奏。</span>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
